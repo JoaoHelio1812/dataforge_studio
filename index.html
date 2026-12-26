@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>DataForge Studio — Gerador de CSV para Pandas &amp; Projetos de Engenharia de Dados</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <rect x="2" y="3" width="24" height="6" rx="2" fill="currentColor" opacity="0.95"/>
+              <rect x="2" y="11" width="15" height="6" rx="2" fill="currentColor" opacity="0.65"/>
+              <rect x="19" y="11" width="7" height="6" rx="2" fill="#14b8a6"/>
+              <rect x="2" y="19" width="24" height="6" rx="2" fill="currentColor" opacity="0.35"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">DataForge Studio</span>
+            <span class="brand-subtitle">Pandas CSV Lab &amp; Engenharia de Dados</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <button class="nav-pill active" data-view="generator" type="button">
+            <span class="nav-icon" data-icon="table"></span>
+            <span class="nav-label-full">Gerador de CSV</span>
+            <span class="nav-label-short">Gerador</span>
+          </button>
+          <button class="nav-pill" data-view="projects" type="button">
+            <span class="nav-icon" data-icon="layers"></span>
+            <span class="nav-label-full">Projetos de Eng. de Dados</span>
+            <span class="nav-label-short">Projetos</span>
+            <span class="nav-count" id="nav-projects-count">88</span>
+          </button>
+          <button class="nav-pill" data-view="apis" type="button">
+            <span class="nav-icon" data-icon="globe"></span>
+            <span class="nav-label-full">APIs Públicas</span>
+            <span class="nav-label-short">APIs</span>
+            <span class="nav-count" id="nav-apis-count">82</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="desktop-folder-btn hidden" id="btn-desktop-folder" type="button" title="Configurar pasta padrão de salvamento">
+            <span data-icon="folder"></span>
+            <span id="desktop-folder-label">Salvar Como...</span>
+          </button>
+          <button class="icon-btn" id="btn-saved-projects" type="button" title="Filtrar projetos favoritados">
+            <span data-icon="star"></span>
+            <span class="saved-badge" id="saved-count-badge">0</span>
+          </button>
+          <button class="icon-btn" id="btn-theme-toggle" type="button" title="Alternar modo claro/escuro" aria-label="Alternar tema">
+            <span id="theme-toggle-icon" data-icon="moon"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-container">
+      <!-- ==================== VIEW 1: GERADOR DE CSV ==================== -->
+      <section class="view-section active" id="view-generator" aria-label="Gerador de CSV para Pandas">
+        <div class="workbench">
+          <!-- Left Config Sidebar -->
+          <aside class="config-panel">
+            <div class="panel-block">
+              <div class="panel-header">
+                <h2>1. Escolha o tema do arquivo</h2>
+                <span class="hint-tag">10 temas + livre</span>
+              </div>
+              <div class="theme-grid" id="theme-grid"></div>
+
+              <!-- Custom Theme Builder (visible only when themeId === 'custom') -->
+              <div class="custom-builder hidden" id="custom-builder">
+                <div class="custom-builder-head">
+                  <label class="field-label" for="custom-theme-title">Nome do seu tema</label>
+                  <input type="text" id="custom-theme-title" class="input" placeholder="Ex: Cafeteria, Imobiliária, Agronegócio..." />
+                </div>
+                <div class="custom-cols-header">
+                  <span class="field-label">Colunas do CSV</span>
+                  <button type="button" class="btn-link" id="btn-add-custom-col">+ Adicionar coluna</button>
+                </div>
+                <div class="custom-cols-list" id="custom-cols-list"></div>
+              </div>
+            </div>
+
+            <!-- Mobile-only Collapsible Advanced Options Toggle -->
+            <button type="button" class="mobile-config-toggle" id="btn-mobile-config-toggle" aria-expanded="false" aria-controls="config-advanced-blocks">
+              <div class="mobile-config-toggle-info">
+                <strong>Ajustar linhas, limpeza e formato</strong>
+                <span id="mobile-config-summary">1.000 linhas • Tabela Única • Realista</span>
+              </div>
+              <span class="mobile-chevron" aria-hidden="true">▾</span>
+            </button>
+
+            <div class="config-advanced-blocks" id="config-advanced-blocks">
+            <div class="panel-block">
+              <div class="panel-header">
+                <h2>2. Estrutura &amp; Volume</h2>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Modelo do dataset</label>
+                <div class="segmented" id="mode-segmented">
+                  <button type="button" class="seg-btn active" data-mode="single">Tabela Única (.csv)</button>
+                  <button type="button" class="seg-btn" data-mode="relational">Relacional (3 CSVs)</button>
+                </div>
+                <p class="field-help" id="mode-help-text">1 CSV rico e desnormalizado — ideal para filtros, groupby e pivot_table.</p>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label class="field-label" for="rows-range">Quantidade de linhas</label>
+                  <span class="mono-pill" id="rows-display">1.000</span>
+                </div>
+                <input type="range" id="rows-range" class="range-input" min="50" max="50000" step="50" value="1000" />
+                <div class="chip-row" id="rows-presets">
+                  <button type="button" class="mini-chip" data-rows="200">200</button>
+                  <button type="button" class="mini-chip active" data-rows="1000">1.000</button>
+                  <button type="button" class="mini-chip" data-rows="5000">5.000</button>
+                  <button type="button" class="mini-chip" data-rows="15000">15.000</button>
+                  <button type="button" class="mini-chip" data-rows="50000">50.000</button>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="date-start">Data inicial</label>
+                  <input type="date" id="date-start" class="input" value="2024-01-01" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="date-end">Data final</label>
+                  <input type="date" id="date-end" class="input" value="2026-12-20" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="seed-input">Semente (Seed reprodutível)</label>
+                <div class="input-with-btn">
+                  <input type="number" id="seed-input" class="input mono" value="2026" min="1" max="999999" />
+                  <button type="button" class="btn-secondary btn-sm" id="btn-random-seed" title="Sortear nova semente">Sortear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-block">
+              <div class="panel-header">
+                <h2>3. Desafios de Limpeza (Data Cleaning)</h2>
+              </div>
+              <div class="segmented" id="messiness-segmented">
+                <button type="button" class="seg-btn" data-messiness="clean">Limpo</button>
+                <button type="button" class="seg-btn active" data-messiness="realistic">Realista</button>
+                <button type="button" class="seg-btn" data-messiness="chaotic">Caótico</button>
+              </div>
+              <p class="field-help" id="messiness-help-text"></p>
+
+              <div class="checkbox-grid" id="dirty-toggles">
+                <label class="check-item"><input type="checkbox" id="chk-nulls" checked /> <span>Nulos / N/A</span></label>
+                <label class="check-item"><input type="checkbox" id="chk-dups" checked /> <span>Linhas duplicadas</span></label>
+                <label class="check-item"><input type="checkbox" id="chk-text" checked /> <span>Espaços / caixa mista</span></label>
+                <label class="check-item"><input type="checkbox" id="chk-outliers" checked /> <span>Outliers numéricos</span></label>
+                <label class="check-item"><input type="checkbox" id="chk-dates" /> <span>Datas mistas (BR + ISO)</span></label>
+              </div>
+            </div>
+
+            <div class="panel-block">
+              <div class="panel-header">
+                <h2>4. Formato do Arquivo</h2>
+              </div>
+              <div class="field-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="sep-select">Separador</label>
+                  <select id="sep-select" class="input">
+                    <option value=",">Vírgula (,) — Padrão</option>
+                    <option value=";">Ponto e vírgula (;) — Excel BR</option>
+                    <option value="tab">Tabulação (\t) — TSV</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="dec-select">Decimal</label>
+                  <select id="dec-select" class="input">
+                    <option value=".">Ponto (.) — Python</option>
+                    <option value=",">Vírgula (,) — BR</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check-item mt-8">
+                <input type="checkbox" id="chk-bom" checked />
+                <span>Incluir UTF-8 BOM (evita acentos quebrados no Excel)</span>
+              </label>
+            </div>
+            </div>
+
+            <div class="panel-sticky-footer">
+              <button type="button" class="btn-primary btn-full" id="btn-generate">
+                <span data-icon="refresh"></span>
+                <span>Gerar Dataset Agora</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Right Output Workspace -->
+          <div class="workspace-main">
+            <!-- Theme Banner & Download Actions -->
+            <div class="dataset-hero card">
+              <div class="dataset-hero-info">
+                <div class="hero-title-row">
+                  <span class="theme-dot" id="hero-theme-dot"></span>
+                  <h1 id="hero-theme-title">E-commerce &amp; Vendas Online</h1>
+                  <span class="mode-badge" id="hero-mode-badge">Tabela Única</span>
+                </div>
+                <p class="hero-desc" id="hero-theme-desc"></p>
+                <div class="skill-chips" id="hero-skill-chips"></div>
+              </div>
+              <div class="dataset-hero-actions">
+                <button type="button" class="btn-primary" id="btn-download-csv">
+                  <span data-icon="download"></span>
+                  <span id="btn-download-csv-label">Baixar CSV</span>
+                </button>
+                <button type="button" class="btn-secondary" id="btn-download-kit">
+                  <span data-icon="package"></span>
+                  <span>Baixar Kit Pandas (.ZIP)</span>
+                </button>
+                <span class="action-footnote">Kit inclui CSV(s) + <code>.py</code> + <code>.ipynb</code> + dicionário <code>.md</code></span>
+              </div>
+            </div>
+
+            <!-- KPI Strip -->
+            <div class="kpi-strip" id="kpi-strip"></div>
+
+            <!-- Output Tabs Container -->
+            <div class="output-card card">
+              <div class="subtabs-bar">
+                <div class="subtabs" role="tablist">
+                  <button type="button" class="subtab active" data-subtab="preview">Prévia dos Dados</button>
+                  <button type="button" class="subtab" data-subtab="schema">Dicionário &amp; Qualidade</button>
+                  <button type="button" class="subtab" data-subtab="pandas">Código Pandas &amp; Desafios</button>
+                  <button type="button" class="subtab" data-subtab="related-projects">
+                    <span>Projetos de Eng. de Dados</span>
+                    <span class="mini-count" id="related-projects-count">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Subtab 1: Data Preview -->
+              <div class="subtab-panel active" id="subtab-preview">
+                <div class="preview-toolbar">
+                  <div class="table-switcher" id="table-switcher"></div>
+                  <div class="preview-controls">
+                    <input type="search" id="preview-search" class="input input-sm" placeholder="Filtrar prévia..." />
+                    <button type="button" class="btn-secondary btn-sm hidden" id="btn-download-active-table">
+                      <span data-icon="download"></span>
+                      <span>Baixar tabela atual</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table" id="preview-table">
+                    <thead id="preview-thead"></thead>
+                    <tbody id="preview-tbody"></tbody>
+                  </table>
+                </div>
+                <div class="table-footer">
+                  <span class="table-meta" id="preview-meta"></span>
+                  <div class="pagination-btns">
+                    <button type="button" class="btn-secondary btn-sm" id="btn-prev-page">Anterior</button>
+                    <span class="page-indicator" id="page-indicator">1 / 1</span>
+                    <button type="button" class="btn-secondary btn-sm" id="btn-next-page">Próxima</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subtab 2: Schema & Quality Audit -->
+              <div class="subtab-panel" id="subtab-schema">
+                <div class="audit-banner" id="audit-banner"></div>
+                <div class="table-wrap">
+                  <table class="data-table schema-table">
+                    <thead>
+                      <tr>
+                        <th>Coluna</th>
+                        <th>Tipo Pandas</th>
+                        <th>Completude</th>
+                        <th>Únicos</th>
+                        <th>Estatísticas / Mais frequente</th>
+                        <th>Descrição</th>
+                      </tr>
+                    </thead>
+                    <tbody id="schema-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Subtab 3: Pandas Starter Code & Exercises -->
+              <div class="subtab-panel" id="subtab-pandas">
+                <div class="code-card">
+                  <div class="code-card-header">
+                    <div>
+                      <h3>Script inicial pronto para este arquivo</h3>
+                      <p>Já configurado com o nome do arquivo, separador, decimal e limpeza sob medida.</p>
+                    </div>
+                    <div class="code-actions">
+                      <button type="button" class="btn-secondary btn-sm" id="btn-copy-pandas">Copiar código</button>
+                      <button type="button" class="btn-primary btn-sm" id="btn-download-ipynb">Baixar .ipynb (Colab/Jupyter)</button>
+                    </div>
+                  </div>
+                  <pre class="code-block"><code id="pandas-code-output"></code></pre>
+                </div>
+
+                <div class="exercises-section">
+                  <div class="section-head">
+                    <h3>Desafios Práticos de Pandas para este Tema</h3>
+                    <p>Tente resolver primeiro no seu notebook e abra a dica ou solução só quando precisar.</p>
+                  </div>
+                  <div class="exercises-list" id="exercises-list"></div>
+                </div>
+              </div>
+
+              <!-- Subtab 4: Related DE Projects for this theme -->
+              <div class="subtab-panel" id="subtab-related-projects">
+                <div class="related-intro">
+                  <div>
+                    <h3>Leve este CSV para um projeto real de Engenharia de Dados</h3>
+                    <p>Ideias estruturadas usando exatamente o tema selecionado — incluindo projetos híbridos combinando seu CSV com APIs públicas reais.</p>
+                  </div>
+                  <button type="button" class="btn-secondary btn-sm" id="btn-goto-all-projects">Ver todos os 88 projetos →</button>
+                </div>
+                <div class="projects-grid compact" id="related-projects-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: PROJETOS DE ENG. DE DADOS ==================== -->
+      <section class="view-section" id="view-projects" aria-label="Ideias de Projetos de Engenharia de Dados">
+        <div class="section-banner card">
+          <div class="section-banner-copy">
+            <span class="eyebrow">Portfólio Progressivo • PostgreSQL, Docker, Airflow, Databricks, Nuvem &amp; Power BI</span>
+            <h1>Ideias de Projetos de Engenharia de Dados</h1>
+            <p>Cada nível de dificuldade tem projetos em 3 escopos (<strong>Essencial</strong>, <strong>Prático</strong> e <strong>Completo</strong>): comece com <strong>Python + Requests + Pandas → PostgreSQL</strong> (inclusive primeiros passos com <strong>Docker, Airflow e Databricks</strong>) e avance até <strong>Lakehouses em Nuvem (AWS, GCP, Azure, Databricks), Kafka, Iceberg e Power BI</strong>.</p>
+          </div>
+          <div class="progress-summary" id="projects-progress-summary"></div>
+        </div>
+
+        <!-- Trilha de Evolução de Ferramentas (clicável para filtrar nível) -->
+        <div class="roadmap-strip" id="roadmap-strip">
+          <button type="button" class="roadmap-step" data-roadmap-level="Iniciante">
+            <div class="roadmap-head">
+              <span class="badge badge-iniciante">1. Iniciante</span>
+              <span class="roadmap-count" id="count-level-iniciante">0 projetos</span>
+            </div>
+            <p><strong>Essencial:</strong> Python + Requests + Pandas → PostgreSQL/Parquet. <strong>Prático:</strong> Docker + PostgreSQL + Power BI / Neon Cloud. <strong>Completo:</strong> Primeira DAG Airflow em Docker e Databricks Free.</p>
+          </button>
+          <button type="button" class="roadmap-step" data-roadmap-level="Intermediário">
+            <div class="roadmap-head">
+              <span class="badge badge-intermediario">2. Intermediário</span>
+              <span class="roadmap-count" id="count-level-intermediario">0 projetos</span>
+            </div>
+            <p><strong>Essencial → Completo:</strong> Docker Compose, Airflow/Prefect, dbt Core, Polars, Pandera, <strong>Databricks Delta Lake</strong> e cargas em <strong>AWS S3/Athena, GCP BigQuery e Azure ADLS + Power BI</strong>.</p>
+          </button>
+          <button type="button" class="roadmap-step" data-roadmap-level="Avançado">
+            <div class="roadmap-head">
+              <span class="badge badge-avancado">3. Avançado</span>
+              <span class="roadmap-count" id="count-level-avancado">0 projetos</span>
+            </div>
+            <p>Produção &amp; Lakehouse: <strong>Databricks (Auto Loader, Lakeflow/DLT, Unity Catalog, MLflow)</strong>, PySpark, Delta/Iceberg, Kafka/Redpanda, ClickHouse, Airflow+Cosmos, Terraform IaC e Power BI Direct Lake.</p>
+          </button>
+        </div>
+
+        <div class="filters-bar card">
+          <div class="filter-group">
+            <span class="filter-label">Origem</span>
+            <div class="pill-group" id="project-source-filters">
+              <button type="button" class="filter-pill active" data-source="all">Todos</button>
+              <button type="button" class="filter-pill" data-source="csv">Com CSV Gerado</button>
+              <button type="button" class="filter-pill" data-source="hybrid">Híbrido (CSV + API)</button>
+              <button type="button" class="filter-pill" data-source="api">APIs Públicas</button>
+              <button type="button" class="filter-pill" data-source="saved">★ Favoritos</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Nível</span>
+            <div class="pill-group" id="project-level-filters">
+              <button type="button" class="filter-pill active" data-level="all">Todos</button>
+              <button type="button" class="filter-pill" data-level="Iniciante">Iniciante</button>
+              <button type="button" class="filter-pill" data-level="Intermediário">Intermediário</button>
+              <button type="button" class="filter-pill" data-level="Avançado">Avançado</button>
+            </div>
+            <div class="quick-filter-toggles">
+              <button type="button" class="filter-pill pbi-toggle" id="btn-filter-powerbi">Dashboard Power BI</button>
+              <button type="button" class="filter-pill cloud-toggle" id="btn-filter-cloud">Databricks &amp; Nuvem</button>
+            </div>
+            <span class="results-counter" id="projects-results-counter"></span>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Escopo</span>
+            <div class="pill-group" id="project-tier-filters">
+              <button type="button" class="filter-pill active" data-tier="all">Todos os escopos</button>
+              <button type="button" class="filter-pill" data-tier="Essencial">Essencial (Mais Simples)</button>
+              <button type="button" class="filter-pill" data-tier="Prático">Prático (Intermediário)</button>
+              <button type="button" class="filter-pill" data-tier="Completo">Completo (Desafio)</button>
+            </div>
+          </div>
+          <div class="filter-group filter-search-row">
+            <select id="project-theme-filter" class="input input-sm">
+              <option value="all">Todos os temas de CSV</option>
+            </select>
+            <button type="button" class="btn-secondary btn-sm" id="btn-sync-current-theme">Filtrar tema atual do gerador</button>
+            <input type="search" id="project-search" class="input input-sm" placeholder="Buscar ferramenta ou API (PostgreSQL, Docker, Airflow, Databricks, AWS, BigQuery, Power BI, Spark...)" />
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: CATÁLOGO DE APIS PÚBLICAS ==================== -->
+      <section class="view-section" id="view-apis" aria-label="Guia de APIs Públicas para Engenharia de Dados">
+        <div class="section-banner card">
+          <div class="section-banner-copy">
+            <span class="eyebrow">Ingestão Real • Sem Chave, API Key &amp; OAuth2</span>
+            <h1>Catálogo de APIs Públicas para Engenharia de Dados</h1>
+            <p>Mais de <strong>80 APIs reais</strong> — tanto <strong>sem chave</strong> (para testar em segundos) quanto <strong>com API Key / OAuth2 grátis</strong> (para praticar autenticação profissional com <code>.env</code>, <code>Bearer Token</code> e <code>Secrets Manager</code>).</p>
+          </div>
+          <div class="api-tip-box">
+            <strong>Boa Prática de Segurança:</strong>
+            <span>Para APIs com <code>API Key</code> ou <code>OAuth2</code>, nunca coloque sua chave direto no código! Use variáveis de ambiente (<code>os.getenv()</code> + <code>.env</code> no <code>.gitignore</code> ou <code>Airflow / Databricks Secrets</code>).</span>
+          </div>
+        </div>
+
+        <div class="filters-bar card">
+          <div class="filter-group">
+            <span class="filter-label">Acesso</span>
+            <div class="pill-group" id="api-auth-filters">
+              <button type="button" class="filter-pill active" data-api-auth="all">Todas</button>
+              <button type="button" class="filter-pill" data-api-auth="free">Sem Chave</button>
+              <button type="button" class="filter-pill" data-api-auth="key">Com API Key / OAuth2</button>
+            </div>
+            <span class="results-counter" id="apis-results-counter"></span>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Categoria</span>
+            <div class="pill-group" id="api-category-filters"></div>
+          </div>
+          <div class="filter-group filter-search-row">
+            <input type="search" id="api-search" class="input input-sm" placeholder="Buscar API (B3, OpenWeather, TMDB, Spotify, CGU, FRED, IBGE, Binance, NewsAPI...)" />
+          </div>
+        </div>
+
+        <div class="apis-grid" id="apis-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Project Blueprint Modal -->
+  <div class="modal-backdrop hidden" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="modal-project-badges"></div>
+          <h2 id="modal-project-title"></h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Fechar modal">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-project-body"></div>
+      <div class="modal-footer" id="modal-project-footer"></div>
+    </div>
+  </div>
+
+  <!-- Live Zero-CORS API Tester Modal (Desktop) -->
+  <div class="modal-backdrop hidden" id="api-tester-modal" role="dialog" aria-modal="true" aria-labelledby="api-tester-title">
+    <div class="modal-dialog api-tester-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Cliente HTTP Nativo (Sem bloqueio de CORS)</span>
+          <h2 id="api-tester-title">Testar API ao Vivo</h2>
+          <p class="tester-subtitle" id="api-tester-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-api-tester" aria-label="Fechar testador">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body tester-body">
+        <div class="tester-url-row">
+          <span class="http-method-pill">GET</span>
+          <input type="text" id="api-tester-url" class="input mono" placeholder="https://..." />
+          <button type="button" class="btn-primary" id="btn-tester-run">Executar GET</button>
+        </div>
+        <div class="tester-auth-row" id="api-tester-auth-row">
+          <input type="text" id="api-tester-header-name" class="input input-sm mono" placeholder="Header opcional (ex: Authorization)" />
+          <input type="password" id="api-tester-header-value" class="input input-sm mono" placeholder="Valor da API Key / Bearer Token (nunca salvo em disco)" />
+        </div>
+        <div class="tester-status-bar" id="api-tester-status"></div>
+        <pre class="code-block tester-output"><code id="api-tester-output">// A resposta real da API aparecerá aqui...</code></pre>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-group">
+          <button type="button" class="btn-primary" id="btn-tester-save-json" disabled>Salvar Resposta (.json)</button>
+          <button type="button" class="btn-secondary" id="btn-tester-copy-resp" disabled>Copiar Resposta</button>
+        </div>
+        <span class="tester-footnote">Dica: carregue o <code>.json</code> salvo direto com <code>pd.read_json()</code> ou <code>pd.json_normalize()</code></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Export Folder Settings Modal -->
+  <div class="modal-backdrop hidden" id="desktop-folder-modal" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
+    <div class="modal-dialog folder-modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Aplicativo Desktop • Exportação Nativa</span>
+          <h2 id="folder-modal-title">Pasta de Salvamento de Arquivos</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-folder-modal" aria-label="Fechar">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="hero-desc">Escolha se deseja confirmar o local toda vez pela janela <strong>"Salvar Como..."</strong> do Windows ou definir uma pasta fixa para salvar CSVs e Kits Pandas com 1 clique.</p>
+        <div class="folder-path-box">
+          <span class="field-label">Destino atual</span>
+          <code id="folder-modal-current">Nenhuma pasta fixa</code>
+        </div>
+        <div class="folder-shortcuts-box">
+          <span class="field-label">Atalhos de teclado do Aplicativo</span>
+          <div class="shortcut-grid">
+            <span><kbd>Ctrl</kbd>+<kbd>S</kbd> Salvar CSV</span>
+            <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> Salvar Kit .ZIP</span>
+            <span><kbd>Ctrl</kbd>+<kbd>1/2/3</kbd> Trocar aba</span>
+            <span><kbd>Ctrl</kbd>+<kbd>D</kbd> Tema Claro/Escuro</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-group">
+          <button type="button" class="btn-primary" id="btn-folder-modal-pick">Escolher Pasta Padrão...</button>
+          <button type="button" class="btn-secondary" id="btn-folder-modal-open" disabled>Abrir no Explorer</button>
+        </div>
+        <button type="button" class="btn-secondary" id="btn-folder-modal-clear" disabled>Voltar para "Salvar Como..."</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Classic script tags ensure 100% compatibility inside WebView2 Desktop and local execution -->
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/themes.js"></script>
+  <script defer src="js/csv-engine.js"></script>
+  <script defer src="js/projects-data.js"></script>
+  <script defer src="js/projects-extra.js"></script>
+  <script defer src="js/projects-cloud-apis.js"></script>
+  <script defer src="js/projects-apikeys.js"></script>
+  <script defer src="js/desktop-bridge.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
