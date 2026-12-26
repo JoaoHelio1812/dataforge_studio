@@ -116,9 +116,17 @@ code, pre, .mono {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 769px) {
+  .topbar {
+    background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 .topbar-inner {
@@ -2285,6 +2293,15 @@ body:not(.is-desktop) .desktop-only {
 
 /* ==================== Responsive ==================== */
 @media (max-width: 1120px) {
+  .topbar-inner {
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .nav-pill {
+    padding: 7px 10px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
   .roadmap-strip {
     grid-template-columns: 1fr;
   }
@@ -2301,38 +2318,71 @@ body:not(.is-desktop) .desktop-only {
 }
 
 @media (max-width: 768px) {
-  /* Native-app shell: compact single-row topbar + fixed bottom tab bar */
+  /* Native-app shell: crisp aligned single-row topbar + fixed bottom tab bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 40;
+    background: var(--bg-surface);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
   .topbar-inner {
-    padding: 9px 14px;
+    padding: 10px 14px;
     gap: 10px;
     flex-wrap: nowrap;
+    min-height: 56px;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .brand {
+    flex: 1;
     min-width: 0;
-    gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
   }
 
   .brand-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     flex-shrink: 0;
   }
 
+  .brand-text {
+    min-width: 0;
+    overflow: hidden;
+    justify-content: center;
+  }
+
   .brand-title {
-    font-size: 14.5px;
+    font-size: 15px;
+    line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .brand-subtitle {
-    display: none;
+    display: block;
+    font-size: 10.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .topbar-actions {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
     gap: 6px;
   }
 
@@ -2340,6 +2390,7 @@ body:not(.is-desktop) .desktop-only {
     height: 38px;
     min-width: 38px;
     padding: 0 9px;
+    flex-shrink: 0;
   }
 
   .desktop-folder-btn {
@@ -2349,17 +2400,18 @@ body:not(.is-desktop) .desktop-only {
     font-size: 11.5px;
   }
 
-  /* Bottom App Tab Bar */
+  /* Bottom App Tab Bar — anchored cleanly to viewport bottom */
   .main-nav {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 65;
+    z-index: 70;
     border-radius: 0;
     border: none;
     border-top: 1px solid var(--border);
-    background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+    background: var(--bg-surface);
+    background: color-mix(in srgb, var(--bg-surface) 97%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
@@ -2401,15 +2453,15 @@ body:not(.is-desktop) .desktop-only {
   .nav-count {
     position: absolute;
     top: 4px;
-    right: 10px;
+    right: calc(50% - 28px);
     font-size: 9.5px;
     padding: 0 5px;
     line-height: 15px;
   }
 
-  /* Main Container safe bottom spacing above bottom nav */
+  /* Main Container safe top & bottom spacing */
   .main-container {
-    padding: 12px 12px calc(86px + env(safe-area-inset-bottom, 0px));
+    padding: 14px 12px calc(90px + env(safe-area-inset-bottom, 0px));
   }
 
   .workbench {
@@ -2429,7 +2481,7 @@ body:not(.is-desktop) .desktop-only {
     display: flex;
     overflow-x: auto;
     gap: 8px;
-    padding-bottom: 4px;
+    padding: 2px 2px 6px;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
@@ -2773,7 +2825,7 @@ body:not(.is-desktop) .desktop-only {
     overflow-x: auto;
     gap: 10px;
     margin-bottom: 12px;
-    padding-bottom: 4px;
+    padding: 2px 2px 6px;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -2812,7 +2864,7 @@ body:not(.is-desktop) .desktop-only {
   .pill-group {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 2px;
+    padding: 2px 2px 4px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -2943,7 +2995,7 @@ body:not(.is-desktop) .desktop-only {
   }
 
   .modal-header {
-    padding: 14px 16px;
+    padding: 22px 16px 14px;
     gap: 10px;
     position: relative;
   }
@@ -3050,6 +3102,10 @@ body:not(.is-desktop) .desktop-only {
 }
 
 @media (max-width: 420px) {
+  .brand-subtitle {
+    display: none;
+  }
+
   .field-grid-2 {
     grid-template-columns: 1fr;
   }
@@ -3063,6 +3119,6 @@ body:not(.is-desktop) .desktop-only {
   }
 
   .nav-count {
-    right: 6px;
+    right: calc(50% - 26px);
   }
 }
