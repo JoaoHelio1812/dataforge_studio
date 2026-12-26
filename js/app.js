@@ -147,9 +147,6 @@ window.DataForge = window.DataForge || {};
     const iconEl = document.getElementById('theme-toggle-icon');
     if (iconEl) iconEl.innerHTML = mode === 'dark' ? ICONS.sun : ICONS.moon;
     saveJsonStorage(STORAGE_KEY_THEME, mode);
-    if (DF.desktop && DF.desktop.isDesktop) {
-      DF.desktop.syncWindowTheme(mode);
-    }
   }
 
   // --- Navigation ---
@@ -426,7 +423,7 @@ window.DataForge = window.DataForge || {};
       <div class="kpi-card">
         <div class="kpi-label">Tempo de Geração</div>
         <div class="kpi-value">${ds.elapsedMs} ms</div>
-        <div class="kpi-sub">100% local no navegador</div>
+        <div class="kpi-sub">Geração instantânea</div>
       </div>
     `;
 
@@ -720,9 +717,6 @@ window.DataForge = window.DataForge || {};
     }
     const savedArr = Array.from(state.savedProjects);
     saveJsonStorage(STORAGE_KEY_SAVED, savedArr);
-    if (DF.desktop && DF.desktop.isDesktop) {
-      DF.desktop.syncUserState({ savedProjects: savedArr });
-    }
     updateSavedBadge();
     renderRelatedProjectsTab();
     if (state.view === 'projects') renderProjectsView();
@@ -949,7 +943,6 @@ window.DataForge = window.DataForge || {};
     document.getElementById('modal-project-footer').innerHTML = `
       <div class="modal-footer-group">
         ${p.recommendedCsvPreset ? `<button type="button" class="btn-primary" id="modal-btn-preset">Gerar CSV Ideal no Gerador</button>` : ''}
-        <button type="button" class="btn-secondary desktop-only" id="modal-btn-scaffold">Criar Pasta do Projeto</button>
         <button type="button" class="btn-secondary" id="modal-btn-readme">Copiar Template README.md</button>
       </div>
       <button type="button" class="btn-secondary" id="modal-btn-star">
@@ -972,9 +965,6 @@ window.DataForge = window.DataForge || {};
         else set.delete(idx);
         state.completedSteps[p.id] = Array.from(set);
         saveJsonStorage(STORAGE_KEY_STEPS, state.completedSteps);
-        if (DF.desktop && DF.desktop.isDesktop) {
-          DF.desktop.syncUserState({ completedSteps: state.completedSteps });
-        }
         openProjectModal(p.id);
         if (bodyEl) bodyEl.scrollTop = prevScroll;
         if (state.view === 'projects') renderProjectsView();
@@ -996,15 +986,6 @@ window.DataForge = window.DataForge || {};
 
     const presetBtn = document.getElementById('modal-btn-preset');
     if (presetBtn) presetBtn.addEventListener('click', () => applyProjectCsvPreset(p.id));
-
-    const scaffoldBtn = document.getElementById('modal-btn-scaffold');
-    if (scaffoldBtn) {
-      scaffoldBtn.addEventListener('click', async () => {
-        if (DF.desktop && DF.desktop.isDesktop) {
-          await DF.desktop.scaffoldProjectFolder(p);
-        }
-      });
-    }
 
     document.getElementById('modal-btn-readme').addEventListener('click', async () => {
       const md = DF.projectsData.buildProjectReadmeTemplate(p);
@@ -1094,7 +1075,6 @@ window.DataForge = window.DataForge || {};
 
           <div class="endpoint-box">
             <code title="${U.escapeHtml(a.baseUrl)}">${U.escapeHtml(a.baseUrl)}</code>
-            <button type="button" class="btn-primary btn-sm desktop-only" data-test-api="${a.id}">${ICONS.zap} Testar ao Vivo</button>
             <button type="button" class="btn-secondary btn-sm" data-copy-url="${a.id}">Copiar URL</button>
           </div>
 
@@ -1114,15 +1094,6 @@ window.DataForge = window.DataForge || {};
         </article>
       `;
     }).join('');
-
-    grid.querySelectorAll('[data-test-api]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const api = DF.projectsData.apiById(btn.dataset.testApi);
-        if (DF.desktop && DF.desktop.isDesktop && api) {
-          DF.desktop.openApiTesterModal(api);
-        }
-      });
-    });
 
     grid.querySelectorAll('[data-copy-url]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -1285,33 +1256,30 @@ window.DataForge = window.DataForge || {};
     });
 
     // Downloads
-    document.getElementById('btn-download-csv').addEventListener('click', async () => {
+    document.getElementById('btn-download-csv').addEventListener('click', () => {
       const ds = state.dataset;
       if (!ds) return;
-      const isDesk = !!(DF.desktop && DF.desktop.isDesktop);
       if (ds.isRelational) {
         const zipBlob = U.buildZipBlob(ds.tables.map((t) => ({ name: t.filename, content: t.csvText })));
-        await U.triggerDownload(zipBlob, `${ds.theme.fileBase}_relacional_${ds.opts.rows}linhas.zip`);
-        if (!isDesk) showToast(`Pacote ZIP com ${ds.tables.length} CSVs baixado!`);
+        U.triggerDownload(zipBlob, `${ds.theme.fileBase}_relacional_${ds.opts.rows}linhas.zip`);
+        showToast(`Pacote ZIP com ${ds.tables.length} CSVs baixado!`);
       } else {
-        await DF.engine.downloadSingleCsv(ds.tables[0]);
-        if (!isDesk) showToast(`Arquivo ${ds.tables[0].filename} baixado!`);
+        DF.engine.downloadSingleCsv(ds.tables[0]);
+        showToast(`Arquivo ${ds.tables[0].filename} baixado!`);
       }
     });
 
-    document.getElementById('btn-download-active-table').addEventListener('click', async () => {
+    document.getElementById('btn-download-active-table').addEventListener('click', () => {
       const tbl = state.dataset && state.dataset.tables[state.activeTableIdx];
       if (!tbl) return;
-      const isDesk = !!(DF.desktop && DF.desktop.isDesktop);
-      await DF.engine.downloadSingleCsv(tbl);
-      if (!isDesk) showToast(`Tabela ${tbl.filename} baixada!`);
+      DF.engine.downloadSingleCsv(tbl);
+      showToast(`Tabela ${tbl.filename} baixada!`);
     });
 
-    document.getElementById('btn-download-kit').addEventListener('click', async () => {
+    document.getElementById('btn-download-kit').addEventListener('click', () => {
       if (!state.dataset) return;
-      const isDesk = !!(DF.desktop && DF.desktop.isDesktop);
-      await DF.engine.downloadStudyKitZip(state.dataset);
-      if (!isDesk) showToast('Kit de Estudo (.ZIP) com CSV + .py + .ipynb + dicionário baixado!');
+      DF.engine.downloadStudyKitZip(state.dataset);
+      showToast('Kit de Estudo (.ZIP) com CSV + .py + .ipynb + dicionário baixado!');
     });
 
     document.getElementById('btn-copy-pandas').addEventListener('click', async () => {
@@ -1320,12 +1288,11 @@ window.DataForge = window.DataForge || {};
       showToast('Script Pandas copiado!');
     });
 
-    document.getElementById('btn-download-ipynb').addEventListener('click', async () => {
+    document.getElementById('btn-download-ipynb').addEventListener('click', () => {
       const ipynb = DF.engine.buildJupyterNotebook(state.dataset);
       const blob = new Blob([ipynb], { type: 'application/json;charset=utf-8' });
-      const isDesk = !!(DF.desktop && DF.desktop.isDesktop);
-      await U.triggerDownload(blob, `estudo_pandas_${state.dataset.theme.fileBase}.ipynb`);
-      if (!isDesk) showToast('Notebook Jupyter (.ipynb) baixado! Pronto para Colab ou VS Code.');
+      U.triggerDownload(blob, `estudo_pandas_${state.dataset.theme.fileBase}.ipynb`);
+      showToast('Notebook Jupyter (.ipynb) baixado! Pronto para Colab ou VS Code.');
     });
 
     // Preview search & pagination
@@ -1444,7 +1411,7 @@ window.DataForge = window.DataForge || {};
   }
 
   // --- Bootstrap ---
-  async function init() {
+  function init() {
     hydrateStaticIcons();
     initUiTheme();
     document.getElementById('nav-projects-count').textContent = DF.projectsData.projects.length;
@@ -1457,28 +1424,6 @@ window.DataForge = window.DataForge || {};
     syncControlsFromState();
     bindEvents();
     runGeneration();
-
-    if (DF.desktop && DF.desktop.isDesktop) {
-      const info = await DF.desktop.init();
-      if (info) {
-        if (info.uiTheme === 'dark' || info.uiTheme === 'light') {
-          applyUiTheme(info.uiTheme);
-        }
-        if (info.userState) {
-          if (Array.isArray(info.userState.savedProjects) && info.userState.savedProjects.length > 0) {
-            info.userState.savedProjects.forEach((id) => state.savedProjects.add(id));
-            saveJsonStorage(STORAGE_KEY_SAVED, Array.from(state.savedProjects));
-            updateSavedBadge();
-          }
-          if (info.userState.completedSteps && typeof info.userState.completedSteps === 'object') {
-            state.completedSteps = Object.assign({}, info.userState.completedSteps, state.completedSteps);
-            saveJsonStorage(STORAGE_KEY_STEPS, state.completedSteps);
-          }
-          renderRelatedProjectsTab();
-        }
-      }
-      DF.desktop.runAutomatedSelfTestIfRequested();
-    }
   }
 
   document.addEventListener('DOMContentLoaded', init);

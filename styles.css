@@ -2039,233 +2039,6 @@ code, pre, .mono {
   overflow-x: auto;
 }
 
-/* ==================== Desktop App Enhancements ==================== */
-body:not(.is-desktop) .desktop-only {
-  display: none !important;
-}
-
-.desktop-folder-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  max-width: 190px;
-}
-
-.desktop-folder-btn span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.desktop-folder-btn:hover {
-  border-color: var(--brand-border);
-  color: var(--text-primary);
-  background: var(--brand-soft);
-}
-
-.desktop-folder-btn.has-folder {
-  border-color: var(--brand-border);
-  background: var(--brand-soft);
-  color: var(--brand);
-}
-
-/* Rich Desktop Action Toast */
-.toast-desktop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  max-width: 520px;
-  padding: 12px 15px;
-}
-
-.toast-desktop-body {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.toast-desktop-body strong {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.toast-desktop-sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  opacity: 0.78;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.toast-desktop-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.toast-action-btn {
-  padding: 5px 10px;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.14s ease;
-}
-
-.toast-action-btn:hover {
-  background: rgba(255, 255, 255, 0.24);
-}
-
-.toast-action-btn.primary {
-  background: #14b8a6;
-  border-color: #14b8a6;
-  color: #042f2e;
-}
-
-.toast-action-btn.primary:hover {
-  background: #2dd4bf;
-}
-
-/* Live API Tester Modal */
-.api-tester-dialog {
-  max-width: 860px;
-}
-
-.tester-subtitle {
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  color: var(--text-muted);
-}
-
-.tester-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.tester-url-row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 8px;
-  align-items: center;
-}
-
-.http-method-pill {
-  padding: 8px 11px;
-  border-radius: var(--radius-sm);
-  background: var(--emerald-soft);
-  color: var(--emerald);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  border: 1px solid rgba(5, 150, 105, 0.25);
-}
-
-.tester-auth-row {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-}
-
-.tester-auth-row.highlight-auth {
-  border-color: rgba(217, 119, 6, 0.45);
-  background: var(--amber-soft);
-}
-
-.tester-status-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  min-height: 28px;
-}
-
-.tester-hint {
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-
-.tester-output {
-  margin: 0;
-  max-height: 360px;
-  min-height: 200px;
-  overflow: auto;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.tester-footnote {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-/* Folder Modal */
-.folder-modal-dialog {
-  max-width: 580px;
-}
-
-.folder-path-box,
-.folder-shortcuts-box {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.folder-path-box code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-primary);
-  word-break: break-all;
-}
-
-.shortcut-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-
-.shortcut-grid kbd {
-  display: inline-block;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-primary);
-}
-
 .nav-label-short {
   display: none;
 }
@@ -2391,13 +2164,6 @@ body:not(.is-desktop) .desktop-only {
     min-width: 38px;
     padding: 0 9px;
     flex-shrink: 0;
-  }
-
-  .desktop-folder-btn {
-    max-width: 132px;
-    height: 38px;
-    padding: 0 9px;
-    font-size: 11.5px;
   }
 
   /* Bottom App Tab Bar — anchored cleanly to viewport bottom */
@@ -2985,9 +2751,7 @@ body:not(.is-desktop) .desktop-only {
     align-items: flex-end;
   }
 
-  .modal-dialog,
-  .api-tester-dialog,
-  .folder-modal-dialog {
+  .modal-dialog {
     max-width: 100%;
     max-height: 92dvh;
     border-radius: 20px 20px 0 0;
@@ -3061,16 +2825,6 @@ body:not(.is-desktop) .desktop-only {
     width: 100%;
   }
 
-  .tester-url-row,
-  .tester-auth-row,
-  .shortcut-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .http-method-pill {
-    justify-self: start;
-  }
-
   /* Toasts cleanly positioned above bottom tab bar */
   .toast-container {
     left: 12px;
@@ -3079,25 +2833,8 @@ body:not(.is-desktop) .desktop-only {
     align-items: stretch;
   }
 
-  .toast,
-  .toast-desktop {
-    max-width: none;
+  .toast {
     width: 100%;
-  }
-
-  .toast-desktop {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .toast-desktop-actions {
-    width: 100%;
-  }
-
-  .toast-action-btn {
-    flex: 1;
-    text-align: center;
   }
 }
 

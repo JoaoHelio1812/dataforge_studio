@@ -48,10 +48,6 @@
         </nav>
 
         <div class="topbar-actions">
-          <button class="desktop-folder-btn hidden" id="btn-desktop-folder" type="button" title="Configurar pasta padrão de salvamento">
-            <span data-icon="folder"></span>
-            <span id="desktop-folder-label">Salvar Como...</span>
-          </button>
           <button class="icon-btn" id="btn-saved-projects" type="button" title="Filtrar projetos favoritados">
             <span data-icon="star"></span>
             <span class="saved-badge" id="saved-count-badge">0</span>
@@ -475,84 +471,10 @@
     </div>
   </div>
 
-  <!-- Live Zero-CORS API Tester Modal (Desktop) -->
-  <div class="modal-backdrop hidden" id="api-tester-modal" role="dialog" aria-modal="true" aria-labelledby="api-tester-title">
-    <div class="modal-dialog api-tester-dialog">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow">Cliente HTTP Nativo (Sem bloqueio de CORS)</span>
-          <h2 id="api-tester-title">Testar API ao Vivo</h2>
-          <p class="tester-subtitle" id="api-tester-subtitle"></p>
-        </div>
-        <button type="button" class="icon-btn" id="btn-close-api-tester" aria-label="Fechar testador">
-          <span data-icon="x"></span>
-        </button>
-      </div>
-      <div class="modal-body tester-body">
-        <div class="tester-url-row">
-          <span class="http-method-pill">GET</span>
-          <input type="text" id="api-tester-url" class="input mono" placeholder="https://..." />
-          <button type="button" class="btn-primary" id="btn-tester-run">Executar GET</button>
-        </div>
-        <div class="tester-auth-row" id="api-tester-auth-row">
-          <input type="text" id="api-tester-header-name" class="input input-sm mono" placeholder="Header opcional (ex: Authorization)" />
-          <input type="password" id="api-tester-header-value" class="input input-sm mono" placeholder="Valor da API Key / Bearer Token (nunca salvo em disco)" />
-        </div>
-        <div class="tester-status-bar" id="api-tester-status"></div>
-        <pre class="code-block tester-output"><code id="api-tester-output">// A resposta real da API aparecerá aqui...</code></pre>
-      </div>
-      <div class="modal-footer">
-        <div class="modal-footer-group">
-          <button type="button" class="btn-primary" id="btn-tester-save-json" disabled>Salvar Resposta (.json)</button>
-          <button type="button" class="btn-secondary" id="btn-tester-copy-resp" disabled>Copiar Resposta</button>
-        </div>
-        <span class="tester-footnote">Dica: carregue o <code>.json</code> salvo direto com <code>pd.read_json()</code> ou <code>pd.json_normalize()</code></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Desktop Export Folder Settings Modal -->
-  <div class="modal-backdrop hidden" id="desktop-folder-modal" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
-    <div class="modal-dialog folder-modal-dialog">
-      <div class="modal-header">
-        <div>
-          <span class="eyebrow">Aplicativo Desktop • Exportação Nativa</span>
-          <h2 id="folder-modal-title">Pasta de Salvamento de Arquivos</h2>
-        </div>
-        <button type="button" class="icon-btn" id="btn-close-folder-modal" aria-label="Fechar">
-          <span data-icon="x"></span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p class="hero-desc">Escolha se deseja confirmar o local toda vez pela janela <strong>"Salvar Como..."</strong> do Windows ou definir uma pasta fixa para salvar CSVs e Kits Pandas com 1 clique.</p>
-        <div class="folder-path-box">
-          <span class="field-label">Destino atual</span>
-          <code id="folder-modal-current">Nenhuma pasta fixa</code>
-        </div>
-        <div class="folder-shortcuts-box">
-          <span class="field-label">Atalhos de teclado do Aplicativo</span>
-          <div class="shortcut-grid">
-            <span><kbd>Ctrl</kbd>+<kbd>S</kbd> Salvar CSV</span>
-            <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> Salvar Kit .ZIP</span>
-            <span><kbd>Ctrl</kbd>+<kbd>1/2/3</kbd> Trocar aba</span>
-            <span><kbd>Ctrl</kbd>+<kbd>D</kbd> Tema Claro/Escuro</span>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <div class="modal-footer-group">
-          <button type="button" class="btn-primary" id="btn-folder-modal-pick">Escolher Pasta Padrão...</button>
-          <button type="button" class="btn-secondary" id="btn-folder-modal-open" disabled>Abrir no Explorer</button>
-        </div>
-        <button type="button" class="btn-secondary" id="btn-folder-modal-clear" disabled>Voltar para "Salvar Como..."</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <!-- Classic script tags ensure 100% compatibility inside WebView2 Desktop and local execution -->
+  <!-- Application scripts -->
   <script defer src="js/utils.js"></script>
   <script defer src="js/themes.js"></script>
   <script defer src="js/csv-engine.js"></script>
@@ -560,7 +482,6 @@
   <script defer src="js/projects-extra.js"></script>
   <script defer src="js/projects-cloud-apis.js"></script>
   <script defer src="js/projects-apikeys.js"></script>
-  <script defer src="js/desktop-bridge.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

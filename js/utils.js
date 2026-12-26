@@ -273,24 +273,7 @@ window.DataForge = window.DataForge || {};
     return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
   }
 
-  async function triggerDownload(blob, filename) {
-    if (DF.desktop && DF.desktop.isDesktop) {
-      try {
-        const res = await DF.desktop.saveBlobNative(blob, filename);
-        if (res && res.saved) {
-          DF.desktop.showActionToast(
-            `Arquivo salvo: ${res.filename}`,
-            `${res.path} (${formatBytes(res.sizeBytes || blob.size)})`,
-            res.path
-          );
-        }
-        return res;
-      } catch (err) {
-        DF.desktop.showActionToast('Erro ao salvar arquivo', err.message || String(err), null);
-        return { saved: false, error: err };
-      }
-    }
-
+  function triggerDownload(blob, filename) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -305,14 +288,6 @@ window.DataForge = window.DataForge || {};
   }
 
   async function copyToClipboard(text) {
-    if (DF.desktop && DF.desktop.isDesktop) {
-      try {
-        await DF.desktop.callNative('copyText', { text: String(text || '') });
-        return true;
-      } catch (_) {
-        // Fallback below
-      }
-    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try {
         await navigator.clipboard.writeText(text);
